@@ -921,7 +921,8 @@ body[data-view="site"] .siteinfo>:nth-child(3){animation-delay:.45s}
 .ltcard i{width:2px;height:26px;border:0;margin:0 auto;background:linear-gradient(var(--yellow),rgba(255,199,27,.85));box-shadow:0 0 8px rgba(255,199,27,.6);transform-origin:50% 0;animation:leadDown .4s cubic-bezier(.25,1,.5,1) .55s both}
 .ltcard{margin-top:-24px}
 /* site view: dot sits on the tower, line rises to the card */
-#siteLayer .ltcard{top:calc(12vh + 124px)}
+/* pointer on the Innovation Campus tower in Screen 2 (65% across, 53% down the image; image covers the screen) */
+#siteLayer .ltcard{left:calc(50vw + .15 * max(100vw, 177.75vh));top:calc(50vh + .03 * max(56.26vw, 100vh))}
 #siteLayer .ltcard i{position:relative;height:72px;transform-origin:50% 100%;animation:leadUp .45s cubic-bezier(.25,1,.5,1) .5s both}
 #siteLayer .ltcard i::after{content:"";position:absolute;left:50%;bottom:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 3px rgba(255,199,27,.35),0 0 14px rgba(255,199,27,.8);animation:dotPop .45s cubic-bezier(.175,.885,.32,1.275) .15s both}
 #siteLayer .ltcard i::before{content:"";position:absolute;left:50%;bottom:-15px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:1.5px solid var(--yellow);animation:pulse 2.2s ease-out .6s infinite;opacity:0}
