@@ -1297,3 +1297,54 @@ body[data-view="site"] .siteinfo b{animation:wipe .7s cubic-bezier(.65,0,.35,1) 
 .intro-in .verticals{background:rgba(2,20,38,.55);border-radius:14px;overflow:hidden}
 .intro-in{position:relative;z-index:1}
 
+/* ================= BROCHURE (book: two 16:9 pages per spread, pages peel from the corner) ================= */
+.fb-stage{position:fixed;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:rgba(6,7,9,.9);animation:fadeSoft .4s ease both}
+.fb-x{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));right:calc(24px + env(safe-area-inset-right,0px));background:rgba(255,255,255,.12);color:#fff}
+.fb{position:relative;width:min(calc(100vw - 180px),calc((100vh - 230px) * 32 / 9));aspect-ratio:32/9;animation:sheetIn .6s var(--spring) both}
+.fb-in{position:absolute;inset:0}
+.fb-pg{position:absolute;top:0;width:50%;height:100%;background:#fff;overflow:hidden}
+/* the book shadow sits behind both pages, so one page never casts it onto the other */
+.fb-sh{position:absolute;top:0;width:50%;height:100%;box-shadow:0 26px 70px rgba(0,0,0,.6);pointer-events:none}
+.fb-sh.l{left:0}.fb-sh.r{left:50%}
+.fb-pg.l{left:0}
+/* overlaps the left page by 1px so no hairline of the dark background shows between the pages */
+.fb-pg.r{left:calc(50% - 1px);width:calc(50% + 1px)}
+.fb-pg.none{background:none}
+.fb-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;max-width:none;user-select:none;-webkit-user-drag:none}
+/* no dark band at the spine: the pages meet clean and white */
+.fb-spine{display:none}
+/* the turning page: everything is laid out on the right page, a backward turn is mirrored about the spine */
+/* the lifted page never spills above or below the book */
+.fb-turn-clip{position:absolute;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.fb-turn{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:0 50%}
+.fb-turn.prev{transform:scaleX(-1)}
+.fb-front,.fb-flap,.fb-flap-in,.fb-cast-box{position:absolute;inset:0}
+.fb-front{background:#fff;will-change:clip-path;contain:strict}
+.fb-cast-box{overflow:hidden}
+.fb-flap{transform-origin:0 0;will-change:transform}
+.fb-flap-in{background:#fff;will-change:clip-path;contain:strict;clip-path:polygon(0 0,0 0,0 0)} /* hidden until the first pose is set */
+.fb-fold,.fb-cast{position:absolute;left:0;top:0;height:400%;transform-origin:0 0;pointer-events:none}
+/* on the back of the lifted page: dark in the crease, a sheen where the paper curves */
+.fb-fold{background:linear-gradient(90deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.02) 14%,rgba(255,255,255,.22) 38%,rgba(255,255,255,0) 62%,rgba(0,0,0,.04) 100%)}
+/* shadow the lifted page throws on the page it uncovers */
+.fb-cast{background:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.07) 40%,rgba(0,0,0,0) 100%)}
+.fb-hit{position:absolute;top:0;bottom:0;width:50%;z-index:6;cursor:pointer}
+.fb-hit.l{left:0}.fb-hit.r{right:0}
+.fb-arrow{position:absolute;z-index:8;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.5);transition:transform .3s var(--spring),background .25s,color .25s,opacity .25s}
+.fb-arrow.l{left:-66px;background:rgba(24,24,26,.92);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.fb-arrow.r{right:-66px;background:#C9A86A;color:#1b1b1d}
+.fb-arrow svg{width:17px;height:17px}
+.fb-arrow:hover:not(:disabled){transform:scale(1.1)}
+.fb-arrow.l:hover:not(:disabled){background:#2c2c30}
+.fb-arrow.r:hover:not(:disabled){background:#DDBE82}
+.fb-arrow:active:not(:disabled){transform:scale(.94)}
+.fb-arrow:disabled{opacity:.3;cursor:default}
+.fb-foot{display:flex;align-items:center;gap:22px;font-size:12px;letter-spacing:.04em;color:rgba(255,255,255,.85)}
+.fb-foot a{color:#fff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.5);transition:color .2s}
+.fb-foot a:hover{color:var(--yellow)}
+@media (max-width:1100px){
+  .fb{width:min(calc(100vw - 28px),calc((100vh - 230px) * 32 / 9))}
+  .fb-arrow{width:40px;height:40px;margin-top:0;top:calc(100% + 16px)}
+  .fb-arrow.l{left:0}.fb-arrow.r{right:0}
+}

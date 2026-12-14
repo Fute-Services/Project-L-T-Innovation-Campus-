@@ -1,14 +1,17 @@
-import {Bg, Foot, Sheet} from '../../lib/ui';
-import {Brochure} from '../../lib/widgets';
+import {Bg} from '../../lib/ui';
+import Flipbook from './Flipbook';
 
 export const metadata = {title: 'Brochure'};
+
+/* public/assets/brochure/page-01.jpg … page-33.jpg, rendered from the PDF below */
+const PAGES = 33;
+const PDF = '/assets/brochure/LT-Innovation-Campus-Brochure.pdf';
 
 export default function Page() {
   return (
     <>
       <Bg cls="dim" k="facade" />
-      <Sheet cap="Digital edition" title="Brochure"><Brochure /></Sheet>
-      <Foot meta="Brochure" />
+      <Flipbook pages={PAGES} pdf={PDF} />
     </>
   );
 }
