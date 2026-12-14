@@ -6,7 +6,7 @@ export const metadata = {title: 'Master Plan'};
 export default function Page() {
   return (
     <>
-      <Bg cls="fill" k="overview" />
+      <Bg cls="fill" k="master" />
       <div className="credit">Digital rendering</div>
       <MasterPlan />
       <Foot meta="Master Plan" />
